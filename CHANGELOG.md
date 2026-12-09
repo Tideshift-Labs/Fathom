@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-08
+
 ### Added
 - [UE5] AnimBlueprint anim graph nodes now include their Details-panel settings. Most anim node settings live on the node's inner `FAnimNode_*` struct and are not pins, so they were invisible in the audit. Each anim graph node row now lists every `UPROPERTY` of that struct that differs from the struct's defaults, editable or not (e.g. `bAllowStretching=True` on a Two Bone IK node, or a `LODThreshold` that is not exposed as a pin). It skips fields currently exposed as pins (already shown as pin defaults, bindings, or wires), pose links, the struct's mirror of the node functions, `_DEPRECATED` fields, and transient fields. Works for any anim node via reflection, including third-party plugin nodes. Audit schema bumped to v16 so existing AnimBlueprint audits regenerate.
 - [UE5] Anim graph pin bindings (property access) are now in the audit. A bound pin renders as `Pin <- bind Member.Path`, with `(function)`, `(promoted from <type>)`, `(only when active)` and `(context: ...)` qualifiers, in place of its unused default value. Previously a bound node looked identical to an unbound one. Node functions (`OnInitialUpdate`, `OnBecomeRelevant`, `OnUpdate`) and the anim node tag are listed too. Each graph containing anim nodes gets a summary line counting fast-path and Blueprint-updated nodes, bound pins, wired pins, and node functions.
